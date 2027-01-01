@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "WASI-Code-TTS: WebAssembly-Sandboxed Test-Time Scaling for Local Code-Generation LLMs"
+message: "If you use this software or empirical findings, please cite it as below."
+type: software
+authors:
+  - alias: wajason
+repository-code: "https://github.com/wajason/wasi-code-tts"
+license: MIT
+year: 2026

@@ -1,0 +1,3 @@
+# Core CPU verification and figure generation (zero GPU required)
+numpy>=1.24
+matplotlib>=3.7

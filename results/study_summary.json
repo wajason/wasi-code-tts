@@ -1,0 +1,160 @@
+{
+  "benchmark_protocol": "129-problem MBPP-derived Python synthesis validation suite (all-inputs-exact accuracy, 1e-9 numeric tolerance, strict JSON bool).",
+  "small_model_sft_vs_icl": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "rows": [
+      {
+        "method": "Zero-shot (greedy, io prompt)",
+        "val_129": 58.14,
+        "dev_31": 51.61
+      },
+      {
+        "method": "1-shot ICL (cross-fold)",
+        "val_129": 57.36,
+        "dev_31": 41.94
+      },
+      {
+        "method": "3-shot ICL (cross-fold)",
+        "val_129": 60.47,
+        "dev_31": 48.39
+      },
+      {
+        "method": "5-shot ICL (cross-fold)",
+        "val_129": 58.14,
+        "dev_31": 48.39
+      },
+      {
+        "method": "LoRA SFT (r=16, 4-fold CV)",
+        "val_129": 51.94,
+        "dev_31": 45.16
+      },
+      {
+        "method": "LoRA SFT (r=16, single 103->31 split)",
+        "val_129": null,
+        "dev_31": 61.29
+      }
+    ]
+  },
+  "test_time_scaling_9b": {
+    "model": "Qwen/Qwen3.5-9B",
+    "secondary_model": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
+    "baselines": [
+      {
+        "method": "MiMo-9B greedy (no thinking)",
+        "vote_acc": 66.67,
+        "oracle_acc": 66.67
+      },
+      {
+        "method": "MiMo-9B thinking n=8 WASI vote",
+        "vote_acc": 72.87,
+        "oracle_acc": 80.62
+      },
+      {
+        "method": "Qwen3.5-9B greedy (no thinking)",
+        "vote_acc": 73.64,
+        "oracle_acc": 73.64
+      },
+      {
+        "method": "Qwen3.5-9B thinking n=8 (seed 2026)",
+        "vote_acc": 76.74,
+        "oracle_acc": 82.95
+      },
+      {
+        "method": "Qwen3.5-9B thinking n=8 (seed 4052)",
+        "vote_acc": 79.84,
+        "oracle_acc": 84.5
+      },
+      {
+        "method": "Qwen3.5-9B thinking n=16 WASI vote",
+        "vote_acc": 79.07,
+        "oracle_acc": 85.27
+      },
+      {
+        "method": "Qwen3.5-9B n=16 + Disagreement Judge (w=1.0)",
+        "vote_acc": 80.62,
+        "oracle_acc": 85.27
+      }
+    ],
+    "bootstrap_curve_200x": [
+      {
+        "n": 1,
+        "vote_mean": 76.02,
+        "vote_sd": 1.71,
+        "oracle": 76.02
+      },
+      {
+        "n": 2,
+        "vote_mean": 76.69,
+        "vote_sd": 1.45,
+        "oracle": 79.5
+      },
+      {
+        "n": 4,
+        "vote_mean": 78.18,
+        "vote_sd": 1.18,
+        "oracle": 82.1
+      },
+      {
+        "n": 8,
+        "vote_mean": 78.74,
+        "vote_sd": 0.82,
+        "oracle": 83.8
+      },
+      {
+        "n": 12,
+        "vote_mean": 78.92,
+        "vote_sd": 0.5,
+        "oracle": 84.7
+      },
+      {
+        "n": 16,
+        "vote_mean": 79.07,
+        "vote_sd": 0.0,
+        "oracle": 85.27
+      }
+    ],
+    "judge_weight_sweep": [
+      {
+        "w": 0.0,
+        "n8_acc": 76.74,
+        "n16_acc": 79.07
+      },
+      {
+        "w": 0.5,
+        "n8_acc": 77.52,
+        "n16_acc": 79.84
+      },
+      {
+        "w": 1.0,
+        "n8_acc": 78.29,
+        "n16_acc": 80.62
+      },
+      {
+        "w": 2.0,
+        "n8_acc": 77.52,
+        "n16_acc": 80.62
+      }
+    ],
+    "n8_judge_disagreement_audit": {
+      "disagreeing_tasks": 31,
+      "tasks_with_correct_candidate": 24,
+      "majority_correct": 16,
+      "judge_only_correct": 17,
+      "blended_w1_correct": 18,
+      "fixed_vs_majority": 2,
+      "broken_vs_majority": 0
+    },
+    "residual_error_audit_n16": {
+      "total_errors": 25,
+      "all_16_wrong": 19,
+      "underspecified_task_description": 18,
+      "true_algorithmic_failure": 1,
+      "selection_miss_with_valid_candidate": 6
+    },
+    "wasi_limits_sensitivity": {
+      "candidates_tested": 4800,
+      "extra_timeouts_under_tight_2s_1e8_fuel": 2,
+      "tasks_changed_in_majority_vote": 1
+    }
+  }
+}

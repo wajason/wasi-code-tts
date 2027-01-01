@@ -1,0 +1,10 @@
+path,origin,license,notes
+src/wasi_tts/extract.py,original,MIT,Thinking-trace-aware Python code and helper extractor
+src/wasi_tts/sandbox.py,original,MIT,WebAssembly WASI/Wasmtime isolated candidate execution runner
+src/wasi_tts/voting.py,original,MIT,Recursive semantic matching majority voting and judge consensus blending
+src/wasi_tts/prompts.py,original,MIT,Synthesis position-debiased judge and dispute-aware revision prompts
+src/wasi_tts/cli.py,original,MIT,Unified CLI for sample exec judge and eval on any JSONL benchmark
+examples/mini_tasks.jsonl,original,MIT,3 synthetic toy Python tasks for offline sandbox demonstration
+results/study_summary.json,original,MIT,Frozen aggregate metrics from 129-problem empirical study
+reproduce.py,original,MIT,Offline study verifier and figure generator
+tests/*,original,MIT,Clean-room unit live-WASI isolation and privacy audit suite
