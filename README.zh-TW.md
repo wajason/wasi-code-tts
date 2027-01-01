@@ -16,6 +16,12 @@
 
 > **絕不在主機直接 `exec()` 不受信任的 LLM 生成程式碼。WASI-Code-TTS 透過 WebAssembly（WASI / Wasmtime）沙盒以硬性燃料（fuel）、時間與記憶體上限隔離執行多組候選程式，搭配語意輸出分群投票與「只看分歧題」的去位置偏誤評審，將凍結的本地 9B 模型從 73.64% 推進至 80.62%。**
 
+<p align="center">
+  <img src="docs/media/wasi_sandbox_demo.gif" alt="WASI/Wasmtime 安全沙盒實機攔截、執行投票與分歧評審實況" width="92%"><br>
+  <b>實機 WebAssembly（WASI / Wasmtime）沙盒隔離與分歧評審實況</b><br>
+  <code>34.5 ms</code> 安全掐斷無窮迴圈 · 阻擋 <code>/etc/passwd</code> 越權讀取 · 語意輸出分群並僅對分歧題呼叫去位置偏誤評審
+</p>
+
 ---
 
 ## 實證研究結果（129 題驗證集）

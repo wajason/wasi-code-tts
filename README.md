@@ -16,6 +16,12 @@
 
 > **Never `exec()` untrusted LLM-generated Python on your host machine. WASI-Code-TTS runs multi-sample local code generation inside an OS-isolated WebAssembly (WASI / Wasmtime) sandbox with hard fuel, wall-clock, and memory ceilings—boosting a frozen local 9B model from 73.64% to 80.62% via execution majority voting + disagreement-only judging.**
 
+<p align="center">
+  <img src="docs/media/wasi_sandbox_demo.gif" alt="Live WASI/Wasmtime Sandbox Execution, Attack Isolation, Majority Voting & Disagreement Judge Demo" width="92%"><br>
+  <b>Live WASI / Wasmtime Sandbox Execution &amp; Disagreement Arbitration</b><br>
+  Traps infinite loop in <code>34.5 ms</code> · blocks <code>open('/etc/passwd')</code> with zero host access · clusters semantic outputs &amp; invokes position-debiased Spec Judge
+</p>
+
 ---
 
 ## Why WASI-Code-TTS?
