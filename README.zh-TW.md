@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/wajason/wasi-code-tts/actions/workflows/ci.yml/badge.svg)](https://github.com/wajason/wasi-code-tts/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Sandbox: WASI/Wasmtime](https://img.shields.io/badge/Sandbox-WASI%20%2F%20Wasmtime-654FF0)](src/wasi_tts/sandbox.py)
 [![Test-Time Scaling](https://img.shields.io/badge/9B%20Local%20LLM-73.6%25%20%E2%86%92%2080.6%25-16A34A)](#實證研究結果129-題驗證集)
 
